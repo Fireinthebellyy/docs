@@ -1,0 +1,94 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "FTB Hustle",
+  "theme": "almond",
+  "colors": {
+    "primary": "#ea580c",
+    "light": "#fb923c",
+    "dark": "#c2410c"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/Fireinthebellyy/ftb-web"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/Fireinthebellyy/ftb-web"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/opportunities",
+              "features/internships",
+              "features/toolkits",
+              "features/tracker",
+              "features/ungatekeep"
+            ]
+          },
+          {
+            "group": "User Guides",
+            "pages": [
+              "guides/creating-opportunities",
+              "guides/bookmarking-and-tasks",
+              "guides/purchasing-toolkits",
+              "guides/profile-setup"
+            ]
+          },
+          {
+            "group": "Admin",
+            "pages": [
+              "admin/overview",
+              "admin/content-management",
+              "admin/coupon-system"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer",
+        "groups": [
+          {
+            "group": "Development",
+            "pages": [
+              "development/setup",
+              "development/architecture",
+              "development/tech-stack"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "pages": [
+              "api/opportunities",
+              "api/internships",
+              "api/toolkits",
+              "api/user-management"
+            ]
+          },
+          {
+            "group": "Database",
+            "pages": [
+              "database/schema",
+              "database/migrations"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
