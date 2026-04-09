@@ -1,75 +1,121 @@
 ---
-title: "Developer tools"
+title: "Developer overview"
 description: "A simple guide to the services behind FTB Hustle, written for non-developers"
 ---
 
 ## What this page covers
 
-This page explains the main tools we use to build, store, and deploy FTB Hustle.
+This page explains the main systems behind FTB Hustle.
 You do not need to write code to understand it.
 
-## The short version
+## System map
 
-| Tool | What it does | Why it matters |
-| --- | --- | --- |
-| GitHub | Stores the source code | Keeps the project organized and lets the team work together |
-| Vercel | Deploys the website | Publishes updates so people can use the latest version |
-| Neon | Stores the database | Keeps user data and app records safe and available |
+| Area | Service | What it does | Sign-in method |
+| --- | --- | --- | --- |
+| Domain | GoDaddy | Hosts the public domain name for FTB Hustle | GoDaddy account login |
+| Code | GitHub | Stores the source code | GitHub username and password |
+| Deployment | Vercel | Builds and hosts the web app | Sign in with GitHub |
+| Banners/feature | Sanity | Manages banners and featured content | Sign in with Google |
+| Docs | Mintlify | Hosts this documentation site | Sign in with Google `fireinthebellyftb@gmail.com` |
+| Auth | Google Cloud | Hosts cloud services and infrastructure | Google account `fireinthebellyftb@gmail.com` |
+| Auth | LinkedIn | Used for LinkedIn-related developer access | LinkedIn dev account |
+| Images/PDF | Cloudflare R2 | Stores opportunity images and PDFs | Username and password |
+| Media | Bunny CDN | Hosts toolkit videos | Username and password |
+| Database | Neon | Stores dynamic app data | Username and password |
 
-## GitHub
+## Domain
 
-GitHub is where the code lives.
-Think of it as the project’s shared workspace.
+The domain name is hosted on GoDaddy.
+This is the public address people use to reach the site.
 
-### What you should know
+### What it does
 
-- The team uses GitHub to track changes
-- Each update is reviewed before it goes live
-- It helps us keep a history of what changed and when
+- It connects the brand name to the website
+- It points visitors to the live app
+- It keeps the domain registration in one place
 
-### Why it matters
+### Access notes
 
-If something needs to be fixed or improved, GitHub is where that work starts.
+- Keep domain login details with the domain owner
+- Do not place raw passwords in this page
+- Record only the account used to manage the domain
 
-## Vercel
+## Code
 
-Vercel is the platform that publishes FTB Hustle to the web.
-Think of it as the system that turns code into a live website.
+GitHub stores the code for the entire product.
+The frontend and backend live in one repository.
 
-### What you should know
+### What it does
 
-- New changes can be deployed automatically
-- It helps the site stay fast and reliable
-- It makes previewing updates easier before a full release
+- Keeps the code in one shared place
+- Tracks history for changes and reviews
+- Lets the team collaborate safely
 
-### Why it matters
+### Access notes
 
-When the team finishes a change, Vercel is usually what sends it to production.
+- Use GitHub access only for approved team members
+- Treat the repository as the source of truth for the app
+- Keep the username and password with the GitHub service owner
 
-## Neon
+## Deployment
 
-Neon is the database platform.
-Think of it as the secure place where structured app data is stored.
+Vercel handles deployment for the frontend and backend together from the same repository.
+It is also where the live website is deployed.
 
-### What you should know
+### What it does
 
-- It stores information such as users, content, and app activity
-- It is built for PostgreSQL, which is a common database system
-- The app reads from Neon when it needs saved data
+- Builds the app from the code in GitHub
+- Publishes the latest version of the site
+- Serves the public pages and app routes
 
-### Why it matters
+### What is static
 
-If the website is the front desk, Neon is the filing system behind it.
+- The home page is a static page served by the deployed app
+- Files in `public/` are served as static assets through the deployment
+- These files are delivered by Vercel's hosting layer and cached for fast loading
+
+### Access notes
+
+- Deployment access belongs to the people who manage releases
+- Vercel uses GitHub sign-in for deployment access
+- Keep API keys and environment values in secret storage
+
+## Dynamic data
+
+Some parts of the site are dynamic.
+They load data from external services instead of static files.
+
+### Opportunities
+
+The opportunities section gets its main data from the database on Neon.
+This is the live content that changes over time.
+
+### Images for opportunities
+
+Opportunity images are stored in Cloudflare R2.
+The app loads them from there when it needs media files.
+
+### Featured content and banners
+
+Featured cards, internship banners, and ungatekeep banners are managed through Sanity.
+That lets the content team update those visuals without changing code.
+
+### Toolkit videos
+
+Toolkit videos are hosted on Bunny CDN.
+This keeps large video files separate from the main app.
 
 ## How they work together
 
-1. Someone makes a change in `GitHub`.
-2. `Vercel` builds and publishes the update.
-3. The app connects to `Neon` when it needs data.
+1. Someone updates the code in `GitHub`.
+2. `Vercel` deploys the app.
+3. The home page and static files load from the deployment.
+4. The opportunities page fetches data from `Neon`.
+5. Images and media load from `Cloudflare R2`, `Sanity`, or `Bunny CDN` depending on the section.
 
-That flow keeps the project organized, the site updated, and the data stored in one place.
+This keeps the site fast, the content separated by purpose, and the data easier to manage.
 
-## Next step
+## Credentials
 
-If you want, the next version can be more detailed.
-It can include simple explanations for the rest of the stack, such as `Appwrite`, `Drizzle`, and `Better Auth`.
+Keep service credentials with the service they belong to.
+Use the access column to record the login method, not the password itself.
