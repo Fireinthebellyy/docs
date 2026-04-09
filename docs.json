@@ -68,7 +68,8 @@
             "pages": [
               "development/setup",
               "development/architecture",
-              "development/tech-stack"
+              "development/tech-stack",
+              "development/developer-tools"
             ]
           },
           {

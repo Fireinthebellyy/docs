@@ -1,0 +1,75 @@
+---
+title: "Developer tools"
+description: "A simple guide to the services behind FTB Hustle, written for non-developers"
+---
+
+## What this page covers
+
+This page explains the main tools we use to build, store, and deploy FTB Hustle.
+You do not need to write code to understand it.
+
+## The short version
+
+| Tool | What it does | Why it matters |
+| --- | --- | --- |
+| GitHub | Stores the source code | Keeps the project organized and lets the team work together |
+| Vercel | Deploys the website | Publishes updates so people can use the latest version |
+| Neon | Stores the database | Keeps user data and app records safe and available |
+
+## GitHub
+
+GitHub is where the code lives.
+Think of it as the project’s shared workspace.
+
+### What you should know
+
+- The team uses GitHub to track changes
+- Each update is reviewed before it goes live
+- It helps us keep a history of what changed and when
+
+### Why it matters
+
+If something needs to be fixed or improved, GitHub is where that work starts.
+
+## Vercel
+
+Vercel is the platform that publishes FTB Hustle to the web.
+Think of it as the system that turns code into a live website.
+
+### What you should know
+
+- New changes can be deployed automatically
+- It helps the site stay fast and reliable
+- It makes previewing updates easier before a full release
+
+### Why it matters
+
+When the team finishes a change, Vercel is usually what sends it to production.
+
+## Neon
+
+Neon is the database platform.
+Think of it as the secure place where structured app data is stored.
+
+### What you should know
+
+- It stores information such as users, content, and app activity
+- It is built for PostgreSQL, which is a common database system
+- The app reads from Neon when it needs saved data
+
+### Why it matters
+
+If the website is the front desk, Neon is the filing system behind it.
+
+## How they work together
+
+1. Someone makes a change in `GitHub`.
+2. `Vercel` builds and publishes the update.
+3. The app connects to `Neon` when it needs data.
+
+That flow keeps the project organized, the site updated, and the data stored in one place.
+
+## Next step
+
+If you want, the next version can be more detailed.
+It can include simple explanations for the rest of the stack, such as `Appwrite`, `Drizzle`, and `Better Auth`.
